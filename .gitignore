@@ -41,5 +41,8 @@ output-*/
 prisma/*.db
 prisma/*.db-journal
 
+# generated prisma client (regenerated via `prisma generate` / build)
+/generated/
+
 # vercel
 .vercel/

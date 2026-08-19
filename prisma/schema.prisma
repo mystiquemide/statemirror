@@ -1,0 +1,21 @@
+// StateMirror durable store — Prisma 7 (prisma-client generator).
+// paymentDestination is the durable source of truth for the persistence invariant.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// The single sample vendor whose payment destination the operator approves.
+model Vendor {
+  id                 String   @id
+  name               String
+  paymentDestination String
+  version            Int      @default(1)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
