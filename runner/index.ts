@@ -15,7 +15,7 @@ async function main() {
 
   if (command === "repair") {
     console.error("[runner] repairing latest BLOCKED cycle …");
-    console.log(JSON.stringify(await runRepair(process.cwd()), null, 2));
+    console.log(JSON.stringify(await runRepair(process.cwd(), { timeoutSec: 240 }), null, 2));
     return;
   }
 

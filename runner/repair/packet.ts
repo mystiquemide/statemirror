@@ -15,15 +15,19 @@ export type FailureEvidence = {
   reasonCode: string | null;
 };
 
-// Build the sanitized repair prompt. Contains only the failed criterion and
-// already-sanitized Kane text — no secrets and no raw unrestricted evidence.
+// Build the sanitized repair prompt. Contains the failed criterion, already
+// sanitized Kane text, and the exact current source of the allowlisted file
+// (application source, no secrets) so the adapter patches against real lines.
 export function buildRepairPacket(input: {
   requirementTitle: string;
   expectedBehavior: string;
   expectedValue: string;
   failure: FailureEvidence;
+  targetPath: string;
+  currentSource: string;
 }): RepairPacket {
-  const { requirementTitle, expectedBehavior, expectedValue, failure } = input;
+  const { requirementTitle, expectedBehavior, expectedValue, failure, targetPath, currentSource } =
+    input;
 
   const evidence =
     [
@@ -46,21 +50,27 @@ export function buildRepairPacket(input: {
     "Observed failure from an automated real-browser test (sanitized):",
     evidence,
     "",
-    "Root cause location:",
-    '  lib/persistence.ts — approveDestinationChange() validates the request and',
-    '  returns an "approved" result, but never writes the new destination to the',
-    "  durable database record, so a fresh read after reload returns the old value.",
+    "Root cause:",
+    `  ${targetPath} — approveDestinationChange() validates the request and returns`,
+    '  an "approved" result, but never writes the new destination to the durable',
+    "  database record, so a fresh read after reload returns the old value.",
     "",
-    "Task:",
-    "  Edit ONLY lib/persistence.ts so that approveDestinationChange persists the",
-    "  normalized destination to the durable Vendor row (the record with VENDOR_ID):",
-    "  set paymentDestination to the new value and increment version, then return",
-    "  the approved result reflecting the persisted record.",
+    `Task: make a minimal edit INSIDE approveDestinationChange in ${targetPath} so it`,
+    "persists the normalized destination to the durable Vendor row (the record whose",
+    "id is VENDOR_ID): set paymentDestination to the new value and increment version,",
+    "then return the approved result reflecting the persisted record. Base your patch",
+    "on the EXACT current contents shown below — do not invent field or symbol names.",
+    "",
+    `Current contents of ${targetPath}:`,
+    "=================================================================",
+    currentSource,
+    "=================================================================",
     "",
     "Hard constraints:",
-    "  - Edit ONLY the file lib/persistence.ts. Do not modify any other file",
+    `  - Edit ONLY the file ${targetPath}. Do not modify any other file`,
     "    (no tests, no prisma schema, no config, no other source files).",
     "  - Do not change the function signature or the shape of the returned object.",
+    "  - Do not reformat the file; make the smallest change that fixes the bug.",
     "  - Do not run shell commands; only make the code edit.",
   ].join("\n");
 
