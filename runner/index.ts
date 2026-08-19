@@ -3,6 +3,7 @@ import { prisma } from "../lib/db";
 import { runVerification } from "./cycle";
 import { runRepair } from "./repair/run";
 import { runVerifyRerun } from "./rerun";
+import { exportProof } from "./export";
 
 async function main() {
   const command = process.argv[2];
@@ -27,7 +28,13 @@ async function main() {
     return;
   }
 
-  console.error("usage: tsx runner/index.ts <verify|repair|rerun>   (verify/rerun env: APP_URL)");
+  if (command === "export") {
+    const out = await exportProof(process.cwd());
+    console.error(`[runner] wrote sanitized proof to ${out}`);
+    return;
+  }
+
+  console.error("usage: tsx runner/index.ts <verify|repair|rerun|export>   (verify/rerun env: APP_URL)");
   process.exitCode = 2;
 }
 

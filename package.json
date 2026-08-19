@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "prisma generate && next build",
     "start": "next start",
+    "setup": "prisma migrate deploy && tsx prisma/seed.ts",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "db:generate": "prisma generate",
@@ -16,6 +17,7 @@
     "runner:verify": "tsx runner/index.ts verify",
     "runner:repair": "tsx runner/index.ts repair",
     "runner:rerun": "tsx runner/index.ts rerun",
+    "runner:export": "tsx runner/index.ts export",
     "postinstall": "prisma generate"
   },
   "dependencies": {
