@@ -9,3 +9,11 @@ export function getLatestCycle() {
     include: { runs: { orderBy: { createdAt: "desc" } } },
   });
 }
+
+// Latest repair attempt for a cycle, if any.
+export function getRepairForCycle(cycleId: string) {
+  return prisma.repairAttempt.findFirst({
+    where: { cycleId },
+    orderBy: { createdAt: "desc" },
+  });
+}

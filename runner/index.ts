@@ -1,18 +1,26 @@
 import "dotenv/config";
 import { prisma } from "../lib/db";
 import { runVerification } from "./cycle";
+import { runRepair } from "./repair/run";
 
 async function main() {
   const command = process.argv[2];
-  if (command !== "verify") {
-    console.error("usage: tsx runner/index.ts verify   (env: APP_URL)");
-    process.exitCode = 2;
+
+  if (command === "verify") {
+    const appUrl = process.env.APP_URL ?? "http://127.0.0.1:3000";
+    console.error(`[runner] verifying against ${appUrl} …`);
+    console.log(JSON.stringify(await runVerification(appUrl), null, 2));
     return;
   }
-  const appUrl = process.env.APP_URL ?? "http://127.0.0.1:3000";
-  console.error(`[runner] verifying against ${appUrl} …`);
-  const summary = await runVerification(appUrl);
-  console.log(JSON.stringify(summary, null, 2));
+
+  if (command === "repair") {
+    console.error("[runner] repairing latest BLOCKED cycle …");
+    console.log(JSON.stringify(await runRepair(process.cwd()), null, 2));
+    return;
+  }
+
+  console.error("usage: tsx runner/index.ts <verify|repair>   (verify env: APP_URL)");
+  process.exitCode = 2;
 }
 
 main()

@@ -64,3 +64,18 @@ model KaneRun {
   integrityError String?
   createdAt      DateTime          @default(now())
 }
+
+/// One constrained coding-agent repair attempt for a cycle.
+/// status: requested, applied, rejected, failed.
+model RepairAttempt {
+  id           String   @id @default(cuid())
+  cycleId      String
+  adapter      String
+  promptHash   String
+  status       String
+  changedFiles String[]
+  summary      String?
+  diffHash     String?
+  note         String?
+  createdAt    DateTime @default(now())
+}
