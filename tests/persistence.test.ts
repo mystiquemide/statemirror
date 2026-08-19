@@ -19,15 +19,14 @@ describe("StateMirror false-success defect (Slice 1)", () => {
     expect(vendor.version).toBe(1);
   });
 
-  it("reports approved but does NOT persist the change (the defect)", async () => {
+  it("persists the approved destination to the durable record", async () => {
     const result = await approveDestinationChange(SUGGESTED_NEW_DESTINATION);
     expect(result.status).toBe("approved");
     expect(result.requestedDestination).toBe(SUGGESTED_NEW_DESTINATION);
 
-    // Independent durable read still returns the OLD value — divergence proven.
+    // Independent durable read now returns the new value (repaired behavior).
     const durable = await getVendor();
-    expect(durable.paymentDestination).toBe(VENDOR_BASELINE.paymentDestination);
-    expect(durable.paymentDestination).not.toBe(SUGGESTED_NEW_DESTINATION);
+    expect(durable.paymentDestination).toBe(SUGGESTED_NEW_DESTINATION);
   });
 
   it("rejects invalid input before any mutation", async () => {
