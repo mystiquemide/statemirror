@@ -4,6 +4,8 @@ import { EXPECTED_BEHAVIOR, REQUIREMENT_TITLE } from "@/runner/requirement";
 
 export const dynamic = "force-dynamic";
 
+type KaneRunRow = NonNullable<Awaited<ReturnType<typeof getLatestCycle>>>["runs"][number];
+
 const box: React.CSSProperties = {
   background: "#111820",
   border: "1px solid #1e2a36",
@@ -39,12 +41,43 @@ function Row({ label, value, isMono }: { label: string; value: React.ReactNode; 
   );
 }
 
+function RunDetails({ run }: { run: KaneRunRow }) {
+  return (
+    <dl style={{ margin: 0, display: "grid", gridTemplateColumns: "auto 1fr", gap: "8px 16px", fontSize: 14 }}>
+      <Row label="Classification" value={run.classification} isMono />
+      <Row label="run_end.status" value={run.status} isMono />
+      <Row label="Exit code" value={run.exitCode} isMono />
+      <Row label="result_code" value={run.resultCode} isMono />
+      <Row label="reason_code" value={run.reasonCode} isMono />
+      <Row label="One-liner" value={run.oneLiner} />
+      <Row label="Reason" value={run.reason} />
+      <Row label="Summary" value={run.summary ? <span style={{ whiteSpace: "pre-wrap" }}>{run.summary}</span> : null} />
+      <Row label="Duration (s)" value={run.durationSec} isMono />
+      <Row label="Credits" value={run.credits} isMono />
+      <Row label="Session dir" value={run.sessionDir} isMono />
+      <Row label="Run dir" value={run.runDir} isMono />
+      <Row
+        label="Test URL"
+        value={
+          run.testUrl ? (
+            <a href={run.testUrl} style={{ color: "#4ea1ff" }} target="_blank" rel="noreferrer">
+              open evidence
+            </a>
+          ) : null
+        }
+      />
+      {run.integrityError ? (
+        <Row label="Integrity error" value={<span style={{ color: "#f85149" }}>{run.integrityError}</span>} />
+      ) : null}
+    </dl>
+  );
+}
+
 export default async function VerificationPage() {
   const cycle = await getLatestCycle();
   const repair = cycle ? await getRepairForCycle(cycle.id) : null;
-  const failedRun = cycle
-    ? cycle.runs.find((r) => r.id === cycle.failedRunId) ?? cycle.runs[0] ?? null
-    : null;
+  const failedRun = cycle ? cycle.runs.find((r) => r.id === cycle.failedRunId) ?? null : null;
+  const passedRun = cycle ? cycle.runs.find((r) => r.id === cycle.passedRunId) ?? null : null;
   const color = cycle ? STATUS_COLOR[cycle.status] ?? "#8b98a5" : "#8b98a5";
 
   return (
@@ -101,6 +134,16 @@ export default async function VerificationPage() {
             </div>
             <p style={{ margin: "0 0 4px", fontSize: 15 }}>{REQUIREMENT_TITLE}</p>
             <p style={{ margin: 0, color: "#8b98a5", fontSize: 13 }}>{EXPECTED_BEHAVIOR}</p>
+
+            {/* failed → patch → passed chain */}
+            <div style={{ display: "flex", gap: 8, alignItems: "center", margin: "16px 0 0", flexWrap: "wrap", fontSize: 13 }}>
+              <span style={{ color: failedRun ? "#f85149" : "#6b7681" }}>● failed run</span>
+              <span style={{ color: "#6b7681" }}>→</span>
+              <span style={{ color: repair?.status === "applied" ? "#4ea1ff" : "#6b7681" }}>● patch</span>
+              <span style={{ color: "#6b7681" }}>→</span>
+              <span style={{ color: passedRun ? "#3fb950" : "#6b7681" }}>● passed run</span>
+            </div>
+
             <dl style={{ margin: "16px 0 0", display: "grid", gridTemplateColumns: "auto 1fr", gap: "8px 16px", fontSize: 14 }}>
               <Row label="Expected (durable)" value={cycle.expectedValue} isMono />
               <Row label="Baseline value" value={cycle.baselineValue} isMono />
@@ -110,45 +153,12 @@ export default async function VerificationPage() {
           </section>
 
           <section style={box}>
-            <h2 style={{ margin: "0 0 12px", fontSize: 15 }}>Kane run (baseline)</h2>
-            {!failedRun ? (
-              <p style={{ margin: 0, color: "#6b7681" }}>No run recorded.</p>
-            ) : (
-              <dl style={{ margin: 0, display: "grid", gridTemplateColumns: "auto 1fr", gap: "8px 16px", fontSize: 14 }}>
-                <Row label="Classification" value={failedRun.classification} isMono />
-                <Row label="run_end.status" value={failedRun.status} isMono />
-                <Row label="Exit code" value={failedRun.exitCode} isMono />
-                <Row label="result_code" value={failedRun.resultCode} isMono />
-                <Row label="reason_code" value={failedRun.reasonCode} isMono />
-                <Row label="One-liner" value={failedRun.oneLiner} />
-                <Row label="Reason" value={failedRun.reason} />
-                <Row
-                  label="Summary"
-                  value={failedRun.summary ? <span style={{ whiteSpace: "pre-wrap" }}>{failedRun.summary}</span> : null}
-                />
-                <Row label="Duration (s)" value={failedRun.durationSec} isMono />
-                <Row label="Credits" value={failedRun.credits} isMono />
-                <Row label="Session dir" value={failedRun.sessionDir} isMono />
-                <Row label="Run dir" value={failedRun.runDir} isMono />
-                <Row
-                  label="Test URL"
-                  value={
-                    failedRun.testUrl ? (
-                      <a href={failedRun.testUrl} style={{ color: "#4ea1ff" }} target="_blank" rel="noreferrer">
-                        open evidence
-                      </a>
-                    ) : null
-                  }
-                />
-                {failedRun.integrityError ? (
-                  <Row label="Integrity error" value={<span style={{ color: "#f85149" }}>{failedRun.integrityError}</span>} />
-                ) : null}
-              </dl>
-            )}
+            <h2 style={{ margin: "0 0 12px", fontSize: 15 }}>1 · Kane run (baseline, failed)</h2>
+            {failedRun ? <RunDetails run={failedRun} /> : <p style={{ margin: 0, color: "#6b7681" }}>No failed run recorded.</p>}
           </section>
 
           <section style={box}>
-            <h2 style={{ margin: "0 0 12px", fontSize: 15 }}>Coding-agent repair</h2>
+            <h2 style={{ margin: "0 0 12px", fontSize: 15 }}>2 · Coding-agent repair</h2>
             {!repair ? (
               <p style={{ margin: 0, color: "#6b7681" }}>No repair attempt yet.</p>
             ) : (
@@ -157,20 +167,24 @@ export default async function VerificationPage() {
                 <Row label="Attempt status" value={repair.status} isMono />
                 <Row
                   label="Changed files"
-                  value={
-                    repair.changedFiles.length ? (
-                      <span style={mono}>{repair.changedFiles.join(", ")}</span>
-                    ) : null
-                  }
+                  value={repair.changedFiles.length ? <span style={mono}>{repair.changedFiles.join(", ")}</span> : null}
                 />
                 <Row label="Diff hash" value={repair.diffHash} isMono />
                 <Row label="Prompt hash" value={repair.promptHash} isMono />
                 <Row label="Note" value={repair.note} />
-                <Row
-                  label="Adapter summary"
-                  value={repair.summary ? <span style={{ whiteSpace: "pre-wrap" }}>{repair.summary}</span> : null}
-                />
+                <Row label="Adapter summary" value={repair.summary ? <span style={{ whiteSpace: "pre-wrap" }}>{repair.summary}</span> : null} />
               </dl>
+            )}
+          </section>
+
+          <section style={box}>
+            <h2 style={{ margin: "0 0 12px", fontSize: 15 }}>3 · Kane rerun (verification, passed)</h2>
+            {passedRun ? (
+              <RunDetails run={passedRun} />
+            ) : (
+              <p style={{ margin: 0, color: "#6b7681" }}>
+                No passing rerun yet. After a repair, run <code style={mono}>npm run runner:rerun</code>.
+              </p>
             )}
           </section>
         </>

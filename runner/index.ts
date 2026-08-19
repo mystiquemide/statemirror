@@ -2,6 +2,7 @@ import "dotenv/config";
 import { prisma } from "../lib/db";
 import { runVerification } from "./cycle";
 import { runRepair } from "./repair/run";
+import { runVerifyRerun } from "./rerun";
 
 async function main() {
   const command = process.argv[2];
@@ -19,7 +20,14 @@ async function main() {
     return;
   }
 
-  console.error("usage: tsx runner/index.ts <verify|repair>   (verify env: APP_URL)");
+  if (command === "rerun") {
+    const appUrl = process.env.APP_URL ?? "http://127.0.0.1:3000";
+    console.error(`[runner] rerunning verification against ${appUrl} …`);
+    console.log(JSON.stringify(await runVerifyRerun(appUrl), null, 2));
+    return;
+  }
+
+  console.error("usage: tsx runner/index.ts <verify|repair|rerun>   (verify/rerun env: APP_URL)");
   process.exitCode = 2;
 }
 

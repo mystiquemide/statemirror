@@ -15,6 +15,7 @@
     "test": "vitest run",
     "runner:verify": "tsx runner/index.ts verify",
     "runner:repair": "tsx runner/index.ts repair",
+    "runner:rerun": "tsx runner/index.ts rerun",
     "postinstall": "prisma generate"
   },
   "dependencies": {
