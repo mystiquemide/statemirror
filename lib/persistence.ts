@@ -96,13 +96,14 @@ export async function approveDestinationChange(
   rawDestination: unknown
 ): Promise<ApprovalResult> {
   const destination = normalizeDestination(rawDestination);
-  const current = await getVendor();
-
-  // Durable write is missing on purpose (see the doc comment above).
-  const approvedView: VendorRecord = {
-    ...current,
-    paymentDestination: destination,
-  };
+  await getVendor();
+  const approvedView = await prisma.vendor.update({
+    where: { id: VENDOR_ID },
+    data: {
+      paymentDestination: destination,
+      version: { increment: 1 },
+    },
+  });
 
   return {
     status: "approved",
