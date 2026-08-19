@@ -3,7 +3,8 @@
 ## Project
 
 - Plan file: `PROJECT_PLAN.md`
-- Status: In progress — Functional Core Gate PASSED; Slice 5 local judgeability complete; remaining work is submission-only (demo video, registration, optional deploy)
+- Status: In progress — Functional Core Gate PASSED; judgeable and published to GitHub; remaining work is submission-only (demo video, registration, optional deploy)
+- Repository: https://github.com/mystiquemide/statemirror (public, default `main`)
 - Current phase: Phase 6 (Slice 5) local work complete → Phase 7 (submission) is user-owned
 - Current checkpoint: CP-006
 - Last updated: 2026-08-19
@@ -58,6 +59,7 @@ The repository proves what exists. The plan defines intended scope/design/phases
 - CP-004 (Slice 3) — Constrained real repair via `codex exec`; real allowlisted change to `lib/persistence.ts`; scope validated; cycle `VERIFYING`.
 - CP-005 (Slice 4) — Repair proven by unchanged Kane rerun → `VERIFIED` (durable `acct-NEW-2002` v2); full failed→patch→passed chain. **Functional Core Gate PASSED.**
 - CP-006 (Slice 5) — Judgeability (local): real README, `scripts/dev-db.sh` one-command Postgres, `npm run setup`, `runner:export` → sanitized `docs/PROOF.md`, `docs/DEMO.md` (3-min script + QA + submission gates), focus-visible a11y. Standards gate: lint clean, 24/24 tests, build green, `npm audit` triaged (dev-only accepted risk).
+- Published to GitHub (user-authorized): public repo https://github.com/mystiquemide/statemirror, `main` == `origin/main` (14 commits); `.env`, `node_modules`, generated client, and `runner/.runs` excluded; secret scan clean before push.
 
 ### In Progress
 
