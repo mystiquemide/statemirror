@@ -1,0 +1,45 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# next.js
+.next/
+out/
+build/
+dist/
+next-env.d.ts
+
+# env & secrets — never commit
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# test / coverage
+coverage/
+.nyc_output/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# kane evidence & runner scratch (real evidence lives under ~/.testmuai)
+/runner/.runs/
+output-*/
+*.evidence
+
+# prisma local artifacts
+prisma/*.db
+prisma/*.db-journal
+
+# vercel
+.vercel/
