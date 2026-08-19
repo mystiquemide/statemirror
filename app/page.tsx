@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getVendor } from "@/lib/persistence";
 import { DestinationForm } from "./DestinationForm";
 
@@ -34,6 +35,11 @@ export default async function Page() {
         <h1 style={{ margin: 0, fontSize: 22, letterSpacing: -0.2 }}>StateMirror</h1>
         <p style={{ margin: "6px 0 0", color: "#8b98a5", fontSize: 14 }}>
           A release is verified by durable state after reload — not by a success message.
+        </p>
+        <p style={{ margin: "10px 0 0", fontSize: 14 }}>
+          <Link href="/verification" style={{ color: "#4ea1ff" }}>
+            View verification proof →
+          </Link>
         </p>
       </header>
 

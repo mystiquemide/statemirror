@@ -19,3 +19,48 @@ model Vendor {
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
 }
+
+/// One verification cycle for the fixed durable-persistence requirement.
+/// Status values: RUNNING, BLOCKED, INFRA_ERROR, RETRYABLE, NO_DEFECT,
+/// REPAIRING, VERIFYING, VERIFIED, REPAIR_FAILED.
+model VerificationCycle {
+  id              String    @id @default(cuid())
+  requirementId   String
+  requirementHash String
+  status          String
+  expectedValue   String
+  baselineValue   String
+  requestedValue  String
+  failedRunId     String?
+  repairAttemptId String?
+  passedRunId     String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  runs            KaneRun[]
+}
+
+/// A single real Kane run's normalized terminal result and safe evidence refs.
+/// classification: PASSED, FAILED, INFRA_ERROR, RETRYABLE, MALFORMED.
+model KaneRun {
+  id             String            @id @default(cuid())
+  cycle          VerificationCycle @relation(fields: [cycleId], references: [id])
+  cycleId        String
+  phase          String
+  classification String
+  status         String?
+  exitCode       Int
+  resultCode     Int?
+  reasonCode     String?
+  summary        String?
+  oneLiner       String?
+  reason         String?
+  durationSec    Float?
+  credits        Float?
+  sessionDir     String?
+  runDir         String?
+  testUrl        String?
+  rawOutputPath  String?
+  parserVersion  String
+  integrityError String?
+  createdAt      DateTime          @default(now())
+}

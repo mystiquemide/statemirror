@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { SUGGESTED_NEW_DESTINATION } from "@/lib/config";
 
 type Phase = "idle" | "submitting" | "approved" | "error";
 
@@ -67,7 +66,7 @@ export function DestinationForm() {
           name="destination"
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          placeholder={SUGGESTED_NEW_DESTINATION}
+          placeholder="Enter a new destination identifier"
           autoComplete="off"
           spellCheck={false}
           style={{

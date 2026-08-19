@@ -13,6 +13,7 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:reset": "tsx prisma/seed.ts",
     "test": "vitest run",
+    "runner:verify": "tsx runner/index.ts verify",
     "postinstall": "prisma generate"
   },
   "dependencies": {

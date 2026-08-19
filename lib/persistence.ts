@@ -1,11 +1,11 @@
-import { prisma } from "@/lib/db";
+import { prisma } from "./db";
 import {
   DESTINATION_MAX_LENGTH,
   DESTINATION_MIN_LENGTH,
   DESTINATION_PATTERN,
   VENDOR_BASELINE,
   VENDOR_ID,
-} from "@/lib/config";
+} from "./config";
 
 export class ValidationError extends Error {
   constructor(message: string) {
