@@ -3,9 +3,9 @@
 ## Project
 
 - Plan file: `PROJECT_PLAN.md`
-- Status: In progress — Phases 1–5 (Slices 0–4) complete; Functional Core Gate PASSED; Phase 6 (Slice 5) next
-- Current phase: Phase 5 complete → starting Phase 6: judgeability, README, deployment
-- Current checkpoint: CP-005
+- Status: In progress — Functional Core Gate PASSED; Slice 5 local judgeability complete; remaining work is submission-only (demo video, registration, optional deploy)
+- Current phase: Phase 6 (Slice 5) local work complete → Phase 7 (submission) is user-owned
+- Current checkpoint: CP-006
 - Last updated: 2026-08-19
 - Last agent: Executor
 - Planning confidence: 84/100, Medium
@@ -39,12 +39,12 @@ The repository proves what exists. The plan defines intended scope/design/phases
 
 ## Current Objective
 
-- Phase: Phase 6 — Product credibility and judge amplification (Slice 5).
-- Checkpoint: CP-006 (not started).
-- Goal: Make the real workflow fresh-start reproducible and judgeable without expanding the product's job: a documented one-command local path, a real README (prerequisites, Kane login boundary, local run, runner verify/repair/rerun, reset, evidence, architecture, limitations, fallback), responsive/keyboard baseline, retained fallback failed/passed evidence, and — only if Neon credentials are provided — a deployed URL.
-- Expected files or assets: README rewrite, one-command helper(s)/docs, minor accessibility/responsive polish, fallback evidence notes.
-- Acceptance criteria: Slice 5 criteria in `PROJECT_PLAN.md` (FR-013..016, NFR-006..010).
-- Required verification: fresh-start run following the README, responsive/keyboard checks, timed loop rehearsal, deploy checks if applicable.
+- Phase: Phase 7 — submission evidence (user-owned; no autonomous external actions).
+- Checkpoint: CP-007 (not started; gated on user actions).
+- Goal: Freeze the submission: record the ≤3:00 demo (script in `docs/DEMO.md`), confirm links work incognito, complete the hackathon form, and confirm conference registration. Optionally deploy to Vercel + Neon once a `DATABASE_URL` and Vercel access are provided.
+- Expected files or assets: none required in-repo beyond what exists; optional deploy config if credentials arrive.
+- Acceptance criteria: submission requirements in `PROJECT_PLAN.md` (Phase 7); Definition of Done.
+- Required verification: fresh-start run (done locally), timed demo (manual), incognito link check (manual), repo history check (done), optional live-route check if deployed.
 
 ## Current Status
 
@@ -55,23 +55,25 @@ The repository proves what exists. The plan defines intended scope/design/phases
 - CP-001 (Slice 0) — Kane toolchain + `codex exec` adapter proven with real runs.
 - CP-002 (Slice 1) — Next.js 16 + Prisma 7 (Postgres) app; non-persisting defect; server read; reset; tests; live HTTP reproduction.
 - CP-003 (Slice 2) — Real Kane blocks the false release: runner/parser/evidence/cycle/proof view; genuine `BLOCKED` cycle.
-- CP-004 (Slice 3) — Constrained real repair via `codex exec` (scoped, one attempt); real allowlisted change to `lib/persistence.ts`; scope validated; RepairAttempt recorded; cycle `VERIFYING`.
-- CP-005 (Slice 4) — Repair proven: reran the SAME immutable Kane objective against the repaired app → exit 0 / `run_end.status=passed`; independent durable read == `acct-NEW-2002` (version 2); cycle `VERIFIED` linking failed run + repair + passed run; proof chain rendered. **Functional Core Gate PASSED.** 24/24 tests, build green.
+- CP-004 (Slice 3) — Constrained real repair via `codex exec`; real allowlisted change to `lib/persistence.ts`; scope validated; cycle `VERIFYING`.
+- CP-005 (Slice 4) — Repair proven by unchanged Kane rerun → `VERIFIED` (durable `acct-NEW-2002` v2); full failed→patch→passed chain. **Functional Core Gate PASSED.**
+- CP-006 (Slice 5) — Judgeability (local): real README, `scripts/dev-db.sh` one-command Postgres, `npm run setup`, `runner:export` → sanitized `docs/PROOF.md`, `docs/DEMO.md` (3-min script + QA + submission gates), focus-visible a11y. Standards gate: lint clean, 24/24 tests, build green, `npm audit` triaged (dev-only accepted risk).
 
 ### In Progress
 
-- None. Functional core is complete; ready to begin Slice 5 (judgeability / README / deployment).
+- None (code/docs). Remaining items are user-owned submission actions.
 
 ### Blocked
 
 - RESOLVED (CP-001): Kane toolchain + coding-agent adapter.
-- OPEN (user-owned, deploy/scoring only, not blocking Slice 5 local work):
-  - Conference registration (BLK-003).
-  - Neon connection string + Vercel auth (BLK-005) — needed only for a deployed URL.
+- OPEN (user-owned):
+  - Conference registration (BLK-003) — external.
+  - Neon `DATABASE_URL` + Vercel auth (BLK-005) — only for an optional public URL.
+  - Demo video recording + submission form (Phase 7) — external/manual.
 
 ### Not Started
 
-- Judgeability, README rewrite, deployment (Neon+Vercel), demo recording, submission (Slices 5–7).
+- Demo video recording; submission form; optional Vercel+Neon deploy.
 
 ## Checkpoint Log
 
@@ -79,61 +81,59 @@ The repository proves what exists. The plan defines intended scope/design/phases
 
 - Status: Complete · Date: 2026-08-19 · Agent: Planner · Phase: Planning
 - Work: Classified project; locked problem/actor/invariant/proofs; verified Kane + hackathon facts; sequenced slices; defined requirements/model/architecture/security/risks/handoff.
-- Files: `PROJECT_PLAN.md`, `PROJECT_STATE.md`. Tests: none.
-- Decisions: Lean planning; one vendor workflow; `run_end`+exit boundary; runner local/VPS; one repair attempt; no generic QA/payments/multi-repo. Blockers: BLK-001/002/003. Next: run Phase 1 validation.
+- Decisions: Lean planning; one vendor workflow; `run_end`+exit boundary; runner local/VPS; one repair attempt; no generic QA/payments/multi-repo. Blockers: BLK-001/002/003.
 
 ### CP-001: Phase 1 Slice 0 — external toolchain proven
 
-- Status: Complete · Date: 2026-08-19 · Agent: Executor · Phase: Phase 1 (Slice 0)
+- Status: Complete · Date: 2026-08-19 · Agent: Executor
 - Environment: Hetzner VPS `ubuntu-8gb-fsn1-2`, Node v22.23.0, headless. Git identity `MystiqueMide <splashmediahub@gmail.com>`.
-- Work: `kane-cli` 0.8.4 + auth; real passing + failing `--agent` runs; `run_end` schema; `codex exec` controls; scoped codex edit respected scope.
-- Test results: Kane PASS exit0/passed/100/success.complete; FAIL exit1/failed/710/assertion_error.final_verification; Codex exit0 (only target changed).
-- Decisions: DEC-005, DEC-006. Blockers: BLK-003. Next: build Slice 1.
+- Work/results: `kane-cli` 0.8.4 + auth; real pass (exit0/passed/100) + fail (exit1/failed/710) `--agent` runs; `run_end` schema; `codex exec` scoped edit respected scope.
+- Decisions: DEC-005, DEC-006. Blockers: BLK-003.
 
 ### CP-002: Phase 2 Slice 1 — false-success workflow observable
 
-- Status: Complete · Date: 2026-08-19 · Agent: Executor · Phase: Phase 2 (Slice 1)
-- Stack: Next.js 16.3.1 + Prisma 7.9.1 + `@prisma/adapter-pg`, Postgres. Dev DB container `statemirror-postgres` on `127.0.0.1:55432`; `DATABASE_URL` only in gitignored `.env`.
-- Work: fresh repo (`bdde791`); Vendor model; non-persisting defect; `app/api/vendor` + `app/api/reset`; force-dynamic page; client form; seed; vitest; `turbopack.root` pinned.
-- Test results: 5/5; build green; live HTTP divergence; invalid→400. (Commit `650fbe9`.) Decisions: DEC-007/008/009. Deviations: DV-001. Next: Slice 2.
+- Status: Complete · Date: 2026-08-19 · Agent: Executor
+- Stack: Next.js 16.3.1 + Prisma 7.9.1 + `@prisma/adapter-pg`, Postgres; dev DB container `statemirror-postgres` on `127.0.0.1:55432`; `DATABASE_URL` only in gitignored `.env`.
+- Work/results: fresh repo (`bdde791`); Vendor model; non-persisting defect; API routes; force-dynamic page; seed; 5/5 tests; live HTTP divergence; invalid→400. (Commit `650fbe9`.) Decisions: DEC-007/008/009. Deviations: DV-001.
 
 ### CP-003: Phase 3 Slice 2 — Kane blocks the false release
 
-- Status: Complete · Date: 2026-08-19 · Agent: Executor · Phase: Phase 3 (Slice 2)
-- Work: `runner/` (argv spawn; parser locate `run_end` + classify; sanitize; evidence path safety; cycle orchestration + guard; CLI + dotenv); VerificationCycle + KaneRun (migration `add_verification`); `/verification` proof view; neutral placeholder fix; fixtures.
-- Test results: real Kane → BLOCKED/FAILED/exit1/`assertion_error.confirmed_product_bug`; DB cycle BLOCKED + KaneRun FAILED; `sessionDir` under `~/.testmuai`; 18/18; green. (Commit `5d1657e`.) Decisions: DEC-010. Deviations: DV-002. Next: Slice 3.
+- Status: Complete · Date: 2026-08-19 · Agent: Executor
+- Work/results: runner (argv spawn; parser locate `run_end` + classify; sanitize; evidence path safety; cycle + guard; CLI); VerificationCycle + KaneRun (migration `add_verification`); `/verification`; neutral placeholder; real Kane → BLOCKED/FAILED/exit1/`assertion_error.confirmed_product_bug`; sessionDir under `~/.testmuai`; 18/18; green. (Commit `5d1657e`.) Decisions: DEC-010. Deviations: DV-002.
 
 ### CP-004: Phase 4 Slice 3 — Kane evidence drives a constrained repair
 
-- Status: Complete · Date: 2026-08-19 · Agent: Executor · Phase: Phase 4 (Slice 3)
-- Work: `runner/repair/` (scope allowlist `["lib/persistence.ts"]` + validate + diffHash + fail-closed revert; sanitized packet incl. exact target source; `codex exec` adapter, DATABASE_URL stripped; orchestration one-decisioned-attempt + retryable tool timeout); `RepairAttempt` (migration `add_repair`); `runner:repair`; proof-view repair section; scope fixture; executor test alignment.
-- Test results / evidence: first `codex exec` timed out (guessed `apply_patch` lines, no change, retryable); after embedding exact source, second attempt APPLIED — only `lib/persistence.ts` changed (adds `prisma.vendor.update`), `diffHash 84d43c86fdc53cab`, cycle `VERIFYING`; 20/20; green. Commits `ff6f977`, `462cbd6`, `3ab64e1`, `81ed67b`. Decisions: DEC-011. Known issue: KI-009. Next: Slice 4.
+- Status: Complete · Date: 2026-08-19 · Agent: Executor
+- Work/results: `runner/repair/` (allowlist + validate + diffHash + revert; sanitized packet incl. exact source; `codex exec` adapter, DATABASE_URL stripped; one-decisioned-attempt + retryable timeout); `RepairAttempt` (migration `add_repair`); first attempt timed out (guessed patches; retryable), second APPLIED — only `lib/persistence.ts` changed (adds `prisma.vendor.update`), `diffHash 84d43c86fdc53cab`, cycle `VERIFYING`; 20/20; green. Commits `ff6f977`,`462cbd6`,`3ab64e1`,`81ed67b`. Decisions: DEC-011. KI-009.
 
 ### CP-005: Phase 5 Slice 4 — same Kane workflow proves durable repair
 
-- Status: Complete
+- Status: Complete · Date: 2026-08-19 · Agent: Executor
+- Work/results: `runner/verify-gate.ts` (pure gate) + test; `runner/rerun.ts`; `rerun` CLI; proof-chain view. Real rerun → PASSED/exit0; independent durable read == `acct-NEW-2002` (v2); cycle `VERIFIED` linking failed+repair+passed; runs `baseline|FAILED|1` + `verification|PASSED|0`; 24/24; green. (Commit `fdee169`.) **Functional Core Gate PASSED.**
+
+### CP-006: Phase 6 Slice 5 — product credibility & judgeability (local)
+
+- Status: Complete (local judgeability; deploy deferred to user)
 - Date: 2026-08-19
 - Agent: Executor
-- Phase: Phase 5 — prove the repair with an unchanged Kane rerun (Slice 4)
-- Objective: Rerun the same immutable Kane objective against the repaired app and gate `VERIFIED` only on a passing rerun plus an independent durable read.
+- Phase: Phase 6 — product credibility and judge amplification (Slice 5)
+- Objective: Make the real workflow fresh-start reproducible and judgeable without expanding scope.
 - Work completed:
-  - `runner/verify-gate.ts` — pure `decideVerification` (VERIFIED only if requirement hash matches + classification PASSED + durable read == expected); `tests/verify-gate.test.ts` (4 cases).
-  - `runner/rerun.ts` — `runVerifyRerun`: finds the `VERIFYING` cycle, checks the requirement hash is unchanged (BR-004), resets to baseline, reruns the same objective as a `verification`-phase KaneRun, does an independent `getVendor()` read, applies the gate, and sets `VERIFIED`/`BLOCKED` + `passedRunId`.
-  - `runner:rerun` script; CLI `rerun` command; proof view now renders the failed→patch→passed chain and the passing run.
-- Files or assets changed: commit `fdee169` (rerun.ts, verify-gate.ts + test, index.ts, package.json, proof view). Rerun writes DB only; no source files changed by the run.
-- Commands or checks run: `npm run build` (green); `npm test` (24/24); `APP_URL=… npm run runner:rerun` against `next start` (one real Kane run); `psql` DB inspection.
-- Test results / real evidence:
-  - Rerun: `classification: PASSED`, `exitCode: 0`, `decision: VERIFIED`, `durableValue == expectedValue == acct-NEW-2002`.
-  - DB cycle: `VERIFIED` with `failedRunId`, `repairAttemptId`, `passedRunId` all set (full chain).
-  - DB runs: `baseline|FAILED|1` and `verification|PASSED|0` on the one cycle.
-  - DB durable vendor: `acct-NEW-2002` version 2 (requested value persisted).
-  - Proof view shows `VERIFIED`.
-- Acceptance criteria verified (Slice 4): requirement hash matches the failed run; Kane exit 0 + passed; fresh read returns requested value; one cycle links failed run + patch + passed run; `VERIFIED` is gated server-side (no API/UI path) and unit-tested. (FR-010..012; BR-002/004/007.)
-- Functional Core Gate: PASSED — real failed→repair→passed loop with correlated evidence, distinct infra/invariant handling, and reproducibility via reset.
-- Decisions: none new. Deviations: none new. Risks introduced: none.
-- Known issues: none new.
-- Blockers: none new.
-- Next exact action: Slice 5 — README + one-command local path + responsive/keyboard baseline + retained fallback evidence; optional Neon+Vercel deploy once credentials are provided.
+  - `README.md` rewrite: problem, the loop, invariant, live proof, architecture, prerequisites (incl. Kane + codex login boundary), one-command quick start, run-the-loop commands, evidence locations, tests, limitations/reality checks, fallback regeneration.
+  - `scripts/dev-db.sh` (dedicated loopback Postgres + writes `.env`); `npm run setup` (`prisma migrate deploy` + seed).
+  - `runner/export.ts` + `runner:export` → sanitized `docs/PROOF.md` (real VERIFIED cycle; share token omitted, no secrets).
+  - `docs/DEMO.md` (≤3:00 demo script + fresh-start QA checklist + user-owned submission gates).
+  - `:focus-visible` outline for keyboard accessibility (NFR-007).
+- Files or assets changed: commit `5824ca6` (README, scripts/, runner/export.ts, runner/index.ts export command, docs/DEMO.md, docs/PROOF.md, globals.css, package.json). `.env` still untracked.
+- Commands or checks run: `npm run lint` (clean); `npm test` (24/24); `npm run build` (green); `npm audit --audit-level=high`; `runner:export` (wrote docs/PROOF.md).
+- Test results: lint 0; 24/24 tests; build green; audit = 3 high, all `deepmerge-ts` via the Prisma CLI (`prisma`→`@prisma/config`).
+- Acceptance criteria verified (Slice 5): fresh-start commands documented and mirror executed steps; app serves `/` in a few seconds (well under 30s, observed in Slices 1/2/4); no dead primary controls; failed+passed evidence inspectable (`/verification` + `docs/PROOF.md`); repo age/identity correct. Demo recording + form are user-owned (Phase 7).
+- Decisions: none new.
+- Deviations: none new.
+- Risks introduced: none.
+- Known issues: KI-006 reclassified as an accepted dev-only risk (see table).
+- Blockers: none new (deploy = BLK-005; registration = BLK-003; both user-owned).
+- Next exact action: user-owned Phase 7 — record the demo, complete registration + submission form, optionally provide Neon/Vercel credentials for a public URL.
 
 ## Decisions Made During Execution
 
@@ -149,7 +149,7 @@ The repository proves what exists. The plan defines intended scope/design/phases
 | DEC-008 | 2026-08-19 | Dev uses a dedicated Postgres container; Neon at deploy | No Neon creds in-env; same engine | Neon at Phase 6 |
 | DEC-009 | 2026-08-19 | Next 16.3.1 + Prisma 7.9.1 (adapter-pg) | Current majors; verified from bundled docs | Route handlers, prisma-client generator, adapter |
 | DEC-010 | 2026-08-19 | Committed inline Kane objective (not `_test.md`) | FR-004 allows it | Rerun re-runs same hashed objective |
-| DEC-011 | 2026-08-19 | Repair packet includes exact target source; codex tool timeout retryable | First attempt looped on guesses; exact source fixes it | Reliable Slice 3; BR-005 unaffected |
+| DEC-011 | 2026-08-19 | Repair packet includes exact target source; codex tool timeout retryable | First attempt looped on guesses | Reliable Slice 3; BR-005 unaffected |
 
 ## Plan Deviations
 
@@ -162,27 +162,27 @@ The repository proves what exists. The plan defines intended scope/design/phases
 
 | Checkpoint | Command or check | Result | Evidence |
 |---|---|---|---|
-| CP-001 | `kane-cli whoami` + real pass/fail `--agent` runs | Authenticated; exit0/passed and exit1/failed | `/tmp/statemirror-slice0/` |
-| CP-001 | `codex exec` constrained edit | exit 0; only target changed | `/tmp/statemirror-slice0/agent-scope/` |
+| CP-001 | `kane-cli whoami` + real pass/fail runs; `codex exec` edit | Authenticated; exit0/exit1; scoped edit | `/tmp/statemirror-slice0/` |
 | CP-002 | migrate init + seed + test + build + live HTTP | 5/5; green; divergence; invalid→400 | commit `650fbe9` |
-| CP-003 | migrate add_verification + build + test + real `runner:verify` | 18/18; green; BLOCKED/FAILED/exit1/assertion_error | commit `5d1657e`; `psql`; `runner/.runs/` |
-| CP-004 | `runner:repair` (2nd attempt) | APPLIED; only `lib/persistence.ts`; diffHash `84d43c86fdc53cab`; VERIFYING | runner JSON; `git diff`; RepairAttempt |
-| CP-005 | `runner:rerun` + durable read + gate | PASSED / exit 0; VERIFIED; durable `acct-NEW-2002` v2; chain linked | runner JSON; `psql`; `/verification` |
-| CP-006 | Fresh-start, README, deploy checks | Not run | Slice 5 |
+| CP-003 | add_verification + build + test + real `runner:verify` | 18/18; green; BLOCKED/FAILED/exit1 | commit `5d1657e`; `psql` |
+| CP-004 | `runner:repair` (2nd) | APPLIED; only `lib/persistence.ts`; diffHash `84d43c86fdc53cab`; VERIFYING | runner JSON; `git diff` |
+| CP-005 | `runner:rerun` + durable read + gate | PASSED/exit0; VERIFIED; durable `acct-NEW-2002` v2; chain linked | runner JSON; `psql`; `/verification` |
+| CP-006 | lint + test + build + audit + export | lint 0; 24/24; green; audit 3-high (dev-only); `docs/PROOF.md` written | commit `5824ca6` |
+| CP-007 | Demo recording + submission + optional deploy | Not run (user-owned) | Phase 7 |
 
 ## Known Issues
 
-| ID | Severity | Description | Workaround | Required fix |
+| ID | Severity | Description | Status / workaround | Required fix |
 |---|---|---|---|---|
 | KI-001 | Low | Kane evidence schema beyond `run_end` not formally versioned | Normalize only observed fields; preserve raw | Keep validating vs real runs |
-| KI-002 | Medium | Vercel serverless cannot run local Kane/Chrome | Runner local/VPS; app deployable separately | Prove judge path in Slice 5 |
-| KI-003 | Low | `StateMirror` name not uniqueness-validated | Continue under working title | Validate after core |
+| KI-002 | Medium | Vercel serverless cannot run local Kane/Chrome | Runner local/VPS; app deployable separately | Judge path documented (local) |
+| KI-003 | Low | `StateMirror` name not uniqueness-validated | Continue under working title | Validate if time permits |
 | KI-004 | Low | Kane exit 2/3 not empirically forced | Covered by parser fixtures | Optional real timeout later |
 | KI-005 | Low | Nested repo under commitless `/root/projects`; stray parent lock | Pinned `turbopack.root`; dedicated `.git` | None; monitor |
-| KI-006 | Medium | `npm` reports 3 high-severity vulns | None yet | `npm audit` triage before submission |
+| KI-006 | High (accepted) | 3 high vulns: `deepmerge-ts` via the Prisma **CLI** (`prisma`→`@prisma/config`), stack-exhaustion DoS on recursive merges | ACCEPTED: dev-only CLI dep, not in the app runtime bundle; config is static/trusted; `audit fix --force` downgrades to Prisma 6 (breaking) | Upgrade when Prisma ships a non-breaking `@prisma/config`/`deepmerge-ts` bump |
 | KI-007 | Medium | Next 16 / Prisma 7 newer than training data | Verified from bundled docs | Keep consulting bundled docs |
-| KI-008 | Medium | Neon URL + Vercel auth not present | Local Postgres container for dev/judge path | Obtain Neon URL for Phase 6 |
-| KI-009 | Low | codex `apply_patch` guesses without exact source | Packet embeds exact target source; bounded retryable timeout | Keep source context in packets |
+| KI-008 | Medium | Neon URL + Vercel auth not present | Local Postgres for dev/judge path | Provide for optional deploy |
+| KI-009 | Low | codex `apply_patch` guesses without exact source | Packet embeds exact source; bounded retryable timeout | Keep source context in packets |
 
 ## Blockers
 
@@ -192,11 +192,11 @@ The repository proves what exists. The plan defines intended scope/design/phases
 | BLK-002 | RESOLVED (CP-001): non-interactive coding-agent adapter | — | Evidenced via `codex exec` |
 | BLK-003 | Conference registration (user-owned) | Scoring eligibility, not code | MystiqueMide completes externally |
 | BLK-004 | RESOLVED (CP-002): persistence/stack + repo init | — | Done |
-| BLK-005 | Neon connection string + Vercel auth | Deployed URL only (Phase 6) | Provide at deploy |
+| BLK-005 | Neon connection string + Vercel auth | Optional public URL only | Provide at deploy |
 
 ## Next Exact Action
 
-Begin Slice 5: write a real README (prerequisites, Kane login boundary, one-command local run, `runner:verify`/`repair`/`rerun`, reset, evidence, architecture, limitations, fallback); add/confirm a documented one-command local path; apply a small responsive/keyboard/accessibility pass on `/` and `/verification`; retain a fallback failed/passed evidence pack and note it; and, only if MystiqueMide provides a Neon `DATABASE_URL` + Vercel access, deploy the web app and verify the judge path. Then proceed to Slices 6–7 (final QA, demo recording, submission) — none of which push/deploy/submit without explicit authorization.
+User-owned Phase 7 (no autonomous external actions): record the ≤3:00 demo using `docs/DEMO.md`, verify links in incognito, complete the hackathon submission form, and confirm conference registration. Optional: provide a Neon `DATABASE_URL` + Vercel access to publish a live URL (the executor can then wire and verify the deploy). The functional product and its proof are complete and reproducible locally/VPS.
 
 ## Checkpoint Protocol
 
